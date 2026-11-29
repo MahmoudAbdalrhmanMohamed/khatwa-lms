@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /__resux/
+Disallow: /api/
+
+Sitemap: https://khatwa-lms.vercel.app/sitemap.xml

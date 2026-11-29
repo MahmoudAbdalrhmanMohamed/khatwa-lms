@@ -1,0 +1,56 @@
+{
+  "brand": "Khatwa Academy",
+  "nav": {
+    "home": "Tracks & Quiz",
+    "curriculum": "Curriculum",
+    "about": "About"
+  },
+  "hero": {
+    "badge": "Bilingual Micro-Learning · Resux",
+    "title": "Learn fast web architecture step by step.",
+    "lede": "Interactive tracks and resumable knowledge checks for HTML-first rendering, Core Web Vitals, Technical SEO, and bilingual Arabic RTL design.",
+    "ctaPrimary": "Start Quick Assessment",
+    "ctaSecondary": "Browse Full Curriculum"
+  },
+  "tracks": {
+    "heading": "Focused Engineering Tracks",
+    "sub": "Filter by skill tier and mark tracks complete as you study.",
+    "all": "All Levels",
+    "beginner": "Beginner",
+    "intermediate": "Intermediate",
+    "advanced": "Advanced",
+    "lessons": "lessons",
+    "minutes": "min",
+    "markDone": "Mark Complete",
+    "completed": "Completed ✓",
+    "progressLabel": "Track Progress"
+  },
+  "quiz": {
+    "heading": "Interactive Knowledge Check",
+    "sub": "Click any answer to trigger on-demand validation — built with Resux resumable state.",
+    "questionCount": "Question {current} of {total}",
+    "score": "Score: {score} / {total}",
+    "next": "Next Question →",
+    "reset": "Restart Quiz",
+    "correct": "Correct answer ✓",
+    "wrong": "Not quite — review below",
+    "finishedTitle": "Assessment Complete",
+    "finishedBody": "You scored {score} out of {total}."
+  },
+  "curriculum": {
+    "title": "Structured Curriculum",
+    "lede": "Four self-contained modules covering everything needed to ship fast bilingual web applications.",
+    "back": "← Back to Interactive Quiz"
+  },
+  "about": {
+    "title": "About Khatwa Academy",
+    "lede": "An open-source bilingual EdTech showcase built on Resux by Mahmoud Abdelrahman & Ruxio.",
+    "body1": "Khatwa Academy demonstrates how interactive educational tools, course progress tracking, and instant quizzes can run in clean Arabic RTL and English LTR without heavy SPA overhead.",
+    "body2": "Every interactive state mutation compiles into granular Resux resumable handlers while course pages render complete HTML from Nitro + H3.",
+    "repo": "View GitHub Repository →",
+    "studio": "Built by Ruxio →"
+  },
+  "footer": {
+    "copy": "© 2026 Khatwa Academy — Open-source Resux EdTech showcase by Ruxio."
+  }
+}
