@@ -41,15 +41,16 @@ button { font: inherit; cursor: pointer; }
 .ctrl-btn { padding: .42rem .85rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); color: var(--ink); text-decoration: none; font-size: .88rem; font-weight: 600; }
 .ctrl-btn:hover { border-color: var(--accent); }
 .page { padding-block: 3rem 4rem; }
-.narrow { max-width: 780px; }
+.narrow { max-width: 840px; }
 .hero { max-width: 740px; margin-bottom: 3rem; }
 .eyebrow { margin: 0 0 .75rem; font-size: .82rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); }
-h1 { margin: 0 0 1rem; font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.1; letter-spacing: -.03em; }
+h1 { margin: 0 0 1rem; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; letter-spacing: -.03em; }
 h2 { margin: 0 0 .4rem; font-size: clamp(1.4rem, 3vw, 1.9rem); letter-spacing: -.02em; }
-h3 { margin: 0 0 .5rem; font-size: 1.18rem; }
+h3 { margin: 0 0 .5rem; font-size: 1.15rem; }
 .lede { font-size: 1.12rem; color: var(--muted); margin: 0 0 1.75rem; max-width: 62ch; }
 .muted { color: var(--muted); }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+.actions-inline { display: flex; flex-wrap: wrap; gap: .6rem; }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .55rem 1.2rem; border-radius: 10px; font-weight: 700; border: 1px solid var(--line); text-decoration: none; background: var(--surface); color: var(--ink); }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .btn.done { background: var(--ok); border-color: var(--ok); color: #fff; }
@@ -63,15 +64,27 @@ h3 { margin: 0 0 .5rem; font-size: 1.18rem; }
 .chip-btn { padding: .42rem .9rem; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-weight: 600; font-size: .88rem; }
 .chip-btn.active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .card-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
-.stack-list { display: grid; gap: 1.25rem; margin-top: 2rem; }
+.stack-list { display: grid; gap: 1.5rem; margin-top: 1.75rem; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1.4rem; display: flex; flex-direction: column; gap: .65rem; }
 .card-meta { display: flex; justify-content: space-between; align-items: center; gap: .5rem; font-size: .82rem; }
+.card-footer-actions { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: .75rem; flex-wrap: wrap; padding-top: .6rem; border-top: 1px solid var(--line); }
+.lesson-link { font-weight: 700; font-size: .9rem; color: var(--accent); text-decoration: none; }
+.lesson-link:hover { text-decoration: underline; }
 .tag { padding: .2rem .6rem; border-radius: 6px; background: var(--surface-2); color: var(--accent); font-weight: 700; }
 .outcomes { margin: .25rem 0 .75rem; padding-inline-start: 1.15rem; color: var(--muted); font-size: .92rem; }
 .outcomes li { margin-bottom: .3rem; }
+.study-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.2rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.lesson-stack { display: grid; gap: 1rem; margin-top: .75rem; }
+.lesson-box { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem; display: grid; gap: .55rem; }
+.lesson-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; }
+.lesson-head h3 { margin: 0; font-size: 1.04rem; }
+.code-box { margin: .25rem 0; padding: .9rem 1rem; border-radius: 10px; background: #070b12; color: #e2e8f0; border: 1px solid var(--line); overflow-x: auto; font-size: .86rem; line-height: 1.5; }
+.takeaway { margin: 0; font-size: .9rem; font-weight: 600; color: var(--ok); }
 .quiz-box { margin-top: 3.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: clamp(1.35rem, 3vw, 2.2rem); }
 .quiz-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
-.score-pill { padding: .4rem .9rem; border-radius: 99px; background: var(--surface-2); font-weight: 800; color: var(--accent); }
+.pill-group { display: flex; flex-wrap: wrap; gap: .5rem; }
+.score-pill { padding: .4rem .9rem; border-radius: 99px; background: var(--surface-2); font-weight: 800; color: var(--accent); font-size: .88rem; }
+.score-pill.subtle { color: var(--muted); }
 .step-label { font-size: .85rem; font-weight: 700; color: var(--muted); margin: 1.25rem 0 .35rem; }
 .q-title { font-size: 1.3rem; margin-bottom: 1rem; }
 .options-stack { display: grid; gap: .7rem; }
@@ -82,7 +95,13 @@ h3 { margin: 0 0 .5rem; font-size: 1.18rem; }
 .quiz-feedback { margin-top: 1.25rem; padding: 1rem; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); }
 .txt-ok { color: var(--ok); }
 .txt-warn { color: var(--warn); }
-.quiz-finish { padding-block: 1.5rem .5rem; }
+.quiz-finish { padding-block: 1.5rem .5rem; display: grid; gap: 1rem; }
+.review-stack { display: grid; gap: .75rem; margin-top: .5rem; }
+.review-stack h4 { margin: 0; font-size: 1.05rem; }
+.review-item { padding: .9rem 1rem; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); border-inline-start: 4px solid var(--ok); }
+.review-item.warn { border-inline-start-color: var(--warn); }
+.review-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: .35rem; }
+.review-prompt { margin: 0 0 .35rem; font-weight: 600; }
 .prose-card p { margin: 0 0 .85rem; color: var(--muted); }
 .site-footer { border-top: 1px solid var(--line); padding-block: 1.75rem; font-size: .9rem; color: var(--muted); }
 .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; align-items: center; }

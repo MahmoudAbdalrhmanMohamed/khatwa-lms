@@ -2,55 +2,65 @@
   "brand": "Khatwa Academy",
   "nav": {
     "home": "Tracks & Quiz",
-    "curriculum": "Curriculum",
+    "curriculum": "Interactive Lessons",
     "about": "About"
   },
   "hero": {
     "badge": "Bilingual Micro-Learning · Resux",
     "title": "Learn fast web architecture step by step.",
-    "lede": "Interactive tracks and resumable knowledge checks for HTML-first rendering, Core Web Vitals, Technical SEO, and bilingual Arabic RTL design.",
-    "ctaPrimary": "Start Quick Assessment",
-    "ctaSecondary": "Browse Full Curriculum"
+    "lede": "Interactive tracks, hands-on code lessons, persistent progress tracking, and an 8-question engineering assessment across HTML-first rendering, Core Web Vitals, Technical SEO, and Arabic RTL.",
+    "ctaPrimary": "Start 8-Question Exam",
+    "ctaSecondary": "Open Interactive Lessons"
   },
   "tracks": {
     "heading": "Focused Engineering Tracks",
-    "sub": "Filter by skill tier and mark tracks complete as you study.",
+    "sub": "Filter by skill tier, open lessons in Curriculum, and track completion (saved in your browser).",
     "all": "All Levels",
     "beginner": "Beginner",
     "intermediate": "Intermediate",
     "advanced": "Advanced",
     "lessons": "lessons",
     "minutes": "min",
-    "markDone": "Mark Complete",
+    "markDone": "Mark Track Done",
     "completed": "Completed ✓",
+    "openLessons": "Inspect Lessons →",
     "progressLabel": "Track Progress"
   },
   "quiz": {
-    "heading": "Interactive Knowledge Check",
-    "sub": "Click any answer to trigger on-demand validation — built with Resux resumable state.",
+    "heading": "Interactive Knowledge Assessment",
+    "sub": "8 practical questions on Resumability, RTL typography, Core Web Vitals, and SEO — with explanation review.",
     "questionCount": "Question {current} of {total}",
     "score": "Score: {score} / {total}",
+    "bestScore": "Best Score: {best} / {total}",
     "next": "Next Question →",
-    "reset": "Restart Quiz",
+    "finish": "Finish & View Results →",
+    "reset": "Retake Assessment",
     "correct": "Correct answer ✓",
     "wrong": "Not quite — review below",
     "finishedTitle": "Assessment Complete",
-    "finishedBody": "You scored {score} out of {total}."
+    "finishedBody": "You scored {score} out of {total}.",
+    "reviewHeading": "Answer Breakdown"
   },
   "curriculum": {
-    "title": "Structured Curriculum",
-    "lede": "Four self-contained modules covering everything needed to ship fast bilingual web applications.",
-    "back": "← Back to Interactive Quiz"
+    "title": "Interactive Engineering Curriculum",
+    "lede": "Eight guided lessons across 4 tracks with code examples, key takeaways, completion checkboxes, and downloadable Markdown study notes.",
+    "lessonDone": "Marked Studied ✓",
+    "markLesson": "Mark Lesson Studied",
+    "copyNotes": "Copy Study Notes",
+    "copiedNotes": "Notes Copied ✓",
+    "downloadNotes": "Download .md Notes",
+    "progress": "Lessons Completed: {done} / {total} ({percent}%)",
+    "back": "← Back to Tracks & Exam"
   },
   "about": {
     "title": "About Khatwa Academy",
-    "lede": "An open-source bilingual EdTech showcase built on Resux by Mahmoud Abdelrahman & Ruxio.",
-    "body1": "Khatwa Academy demonstrates how interactive educational tools, course progress tracking, and instant quizzes can run in clean Arabic RTL and English LTR without heavy SPA overhead.",
-    "body2": "Every interactive state mutation compiles into granular Resux resumable handlers while course pages render complete HTML from Nitro + H3.",
+    "lede": "An open-source bilingual EdTech application built on Resux by Mahmoud Abdelrahman & Ruxio.",
+    "body1": "Khatwa Academy provides practical lessons, persisted study progress, and an interactive assessment covering HTML-first architecture, Resux resumable handlers, Arabic RTL craft, and Technical SEO.",
+    "body2": "Every filter, lesson toggle, and quiz transition runs via granular Resux resumable handlers backed by complete server-rendered HTML.",
     "repo": "View GitHub Repository →",
     "studio": "Built by Ruxio →"
   },
   "footer": {
-    "copy": "© 2026 Khatwa Academy — Open-source Resux EdTech showcase by Ruxio."
+    "copy": "© 2026 Khatwa Academy — Open-source Resux engineering LMS by Ruxio."
   }
 }

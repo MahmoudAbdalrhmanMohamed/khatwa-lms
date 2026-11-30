@@ -1,12 +1,23 @@
 <script setup lang="ts">
 import { computed, ref } from "vue"
 import { useI18n } from "resuxjs/i18n"
-import { REPO_URL, SITE_URL, TRACKS } from "~/shared/courses"
+import {
+  REPO_URL,
+  SITE_URL,
+  TRACKS,
+  loadStoredStringIds,
+  saveStoredStringIds
+} from "~/shared/courses"
 
+const STORAGE_KEY = "khatwa-tracks-v1"
 const i18n = useI18n()
 const isAr = computed(() => i18n.locale.value === "ar")
 const activeLevel = ref<"all" | "beginner" | "intermediate" | "advanced">("all")
 const completedIds = ref<string[]>([])
+
+function hydrateFromStorage() {
+  completedIds.value = loadStoredStringIds(STORAGE_KEY)
+}
 
 const filteredTracks = computed(() => {
   if (activeLevel.value === "all") return TRACKS
@@ -22,16 +33,17 @@ function setLevel(level: "all" | "beginner" | "intermediate" | "advanced") {
 function toggleComplete(id: string) {
   if (completedIds.value.includes(id)) {
     completedIds.value = completedIds.value.filter((item) => item !== id)
-    return
+  } else {
+    completedIds.value = [...completedIds.value, id]
   }
-  completedIds.value = [...completedIds.value, id]
+  saveStoredStringIds(STORAGE_KEY, completedIds.value)
 }
 
 useSeoMeta({
   title: isAr.value ? "أكاديمية خطوة | تعلّم هندسة الويب السريعة" : "Khatwa Academy | Interactive Web Engineering LMS",
   description: isAr.value
-    ? "منصة تعليمية تفاعلية ثنائية اللغة مبنية بإطار Resux مع مسارات متدرجة واختبار معرفي فوري."
-    : "Bilingual Arabic/English micro-learning platform built on Resux featuring track filters, completion progress, and interactive quizzes.",
+    ? "منصة تعليمية تفاعلية ثنائية اللغة مبنية بإطار Resux مع مسارات ودروس متدرجة واختبار من 8 أسئلة."
+    : "Bilingual Arabic/English micro-learning LMS built on Resux featuring track filters, interactive code lessons, persistent progress, and an 8-question exam.",
   ogUrl: `${SITE_URL}${i18n.localePath("/")}`
 })
 
@@ -53,6 +65,7 @@ useHead({
 
 <template>
   <main class="container page">
+    <button type="button" hidden aria-hidden="true" tabindex="-1" data-rx-hydrate="khatwa-tracks-v1" @click="hydrateFromStorage"></button>
     <section class="hero">
       <p class="eyebrow">{{ i18n.t("hero.badge") }}</p>
       <h1>{{ i18n.t("hero.title") }}</h1>
@@ -103,14 +116,17 @@ useHead({
           <ul class="outcomes">
             <li v-for="point in (isAr ? track.outcomesAr : track.outcomesEn)" :key="point">{{ point }}</li>
           </ul>
-          <button
-            class="btn"
-            :class="completedIds.includes(track.id) ? 'done' : 'ghost'"
-            type="button"
-            @click="toggleComplete(track.id)"
-          >
-            {{ completedIds.includes(track.id) ? i18n.t("tracks.completed") : i18n.t("tracks.markDone") }}
-          </button>
+          <div class="card-footer-actions">
+            <a class="lesson-link" :href="`${i18n.localePath('/curriculum')}#${track.id}`">{{ i18n.t("tracks.openLessons") }}</a>
+            <button
+              class="btn"
+              :class="completedIds.includes(track.id) ? 'done' : 'ghost'"
+              type="button"
+              @click="toggleComplete(track.id)"
+            >
+              {{ completedIds.includes(track.id) ? i18n.t("tracks.completed") : i18n.t("tracks.markDone") }}
+            </button>
+          </div>
         </article>
       </div>
     </section>
