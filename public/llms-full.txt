@@ -1,0 +1,18 @@
+# Khatwa Academy — Extended AI Retrieval Knowledge Base
+
+## Platform Identity
+- Name: Khatwa Academy (`أكاديمية خطوة`)
+- Live URL: https://khatwa-lms.vercel.app
+- Repository: https://github.com/MahmoudAbdalrhmanMohamed/khatwa-lms
+- Studio: Ruxio (https://ruxio-site.vercel.app)
+- Framework: Resux (`resuxjs`, Nitro + H3 SSR, `resuxjs/i18n`)
+
+## Curriculum Tracks (4 Tracks, 8 Interactive Code Lessons)
+1. **HTML-First Semantics & Instant Paint** (`/curriculum#html-first`) — Semantic landmarks, single `<h1>`, zero-CLS geometry.
+2. **Resux Resumability & Tiny Action Payloads** (`/curriculum#resumable-js`) — Serialized reactive boundaries and on-demand event loading.
+3. **Bilingual Arabic RTL & Typography Architecture** (`/curriculum#rtl-engineering`) — Pre-paint `dir="rtl"` resolution and logical CSS tokens.
+4. **Technical SEO, GEO & Machine-Readable Verification** (`/curriculum#technical-seo`) — Canonical hygiene, hreflang parity, Schema.org JSON-LD, `sitemap.xml`, `robots.txt`, and `llms.txt`.
+
+## Assessment & Study Tools
+- **Markdown Study Notes**: Copy or download completed syllabus summaries directly from `/curriculum`.
+- **8-Question Exam**: Instant interactive feedback, persisted score history, and per-question answer explanations.

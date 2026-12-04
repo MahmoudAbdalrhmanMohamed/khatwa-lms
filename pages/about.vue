@@ -1,18 +1,26 @@
 <script setup lang="ts">
 import { computed } from "vue"
 import { useI18n } from "resuxjs/i18n"
-import { REPO_URL, SITE_URL, STUDIO_URL } from "~/shared/courses"
+import { REPO_URL, STUDIO_URL } from "~/shared/courses"
+import { buildKhatwaSeo } from "~/shared/seo"
 
 const i18n = useI18n()
 const isAr = computed(() => i18n.locale.value === "ar")
 
-useSeoMeta({
+const seo = buildKhatwaSeo({
+  routeKey: "about",
+  isAr: i18n.locale.value === "ar",
   title: isAr.value ? "عن المنصة | أكاديمية خطوة" : "About | Khatwa Academy",
   description: isAr.value
     ? "منصة تعليمية مفتوحة المصدر مبنية بإطار Resux لدعم العربية والإنجليزية."
     : "About Khatwa Academy, an open-source bilingual EdTech application built with Resux.",
-  ogUrl: `${SITE_URL}${i18n.localePath("/about")}`
+  keywords: "About Khatwa Academy, open source bilingual LMS, Resux EdTech architecture",
+  path: i18n.localePath("/about"),
+  ogImageAlt: isAr.value ? "عن أكاديمية خطوة" : "About Khatwa Academy — Open-Source Bilingual LMS"
 })
+
+useSeoMeta(seo.seoMeta)
+useHead(seo.head)
 </script>
 
 <template>

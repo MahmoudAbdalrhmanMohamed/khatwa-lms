@@ -3,12 +3,12 @@ import { computed, ref } from "vue"
 import { useI18n } from "resuxjs/i18n"
 import { copyTextReliable, downloadStudyNotesFile } from "~/shared/clipboard"
 import {
-  SITE_URL,
   TRACKS,
   formatCurriculumMarkdown,
   loadStoredStringIds,
   saveStoredStringIds
 } from "~/shared/courses"
+import { buildKhatwaSeo } from "~/shared/seo"
 
 const LESSON_KEY = "khatwa-lessons-v1"
 const i18n = useI18n()
@@ -55,13 +55,20 @@ function downloadNotes() {
   downloadStudyNotesFile("khatwa-study-notes.md", md)
 }
 
-useSeoMeta({
+const seo = buildKhatwaSeo({
+  routeKey: "curriculum",
+  isAr: i18n.locale.value === "ar",
   title: isAr.value ? "الدروس التفاعلية والمنهج | أكاديمية خطوة" : "Interactive Curriculum | Khatwa Academy",
   description: isAr.value
     ? "ثمانية دروس تقنية مع أمثلة برمجية وتوثيق التقدم وتصدير ملخص المذاكرة."
     : "Structured curriculum modules with interactive code lessons, study progress, and Markdown study note export.",
-  ogUrl: `${SITE_URL}${i18n.localePath("/curriculum")}`
+  keywords: "Khatwa curriculum, Resux code lessons, Arabic RTL lessons, web performance study notes",
+  path: i18n.localePath("/curriculum"),
+  ogImageAlt: isAr.value ? "الدروس التفاعلية | أكاديمية خطوة" : "Khatwa Academy Interactive Curriculum & Study Notes"
 })
+
+useSeoMeta(seo.seoMeta)
+useHead(seo.head)
 </script>
 
 <template>

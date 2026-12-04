@@ -1,0 +1,16 @@
+# Khatwa Academy
+
+> Khatwa Academy (`أكاديمية خطوة`) is an open-source bilingual Arabic RTL / English LTR interactive engineering LMS built with Resux (`resuxjs`). It teaches HTML-first performance, resumability, Arabic RTL design, and technical SEO across 4 learning tracks, 8 code lessons, Markdown study-note export, and an 8-question exam.
+
+## Core Pages
+
+- [Academy Home & Tracks](https://khatwa-lms.vercel.app/): Filterable engineering tracks, persistent progress bar, and interactive 8-question mastery quiz.
+- [Arabic RTL Home](https://khatwa-lms.vercel.app/ar): Full Arabic RTL academy home.
+- [Interactive Curriculum](https://khatwa-lms.vercel.app/curriculum): Eight hands-on code lessons with persisted completion toggles and `.md` study-note export.
+- [Arabic Curriculum](https://khatwa-lms.vercel.app/ar/curriculum): Arabic syllabus and lessons.
+- [About Khatwa](https://khatwa-lms.vercel.app/about): Open-source EdTech architecture overview.
+
+## Source & Studio
+
+- [GitHub Repository](https://github.com/MahmoudAbdalrhmanMohamed/khatwa-lms): Full Resux LMS source code.
+- [Ruxio Studio](https://ruxio-site.vercel.app): Engineering studio behind Resux and Khatwa Academy.

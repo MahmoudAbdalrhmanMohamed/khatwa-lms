@@ -2,12 +2,11 @@
 import { computed, ref } from "vue"
 import { useI18n } from "resuxjs/i18n"
 import {
-  REPO_URL,
-  SITE_URL,
   TRACKS,
   loadStoredStringIds,
   saveStoredStringIds
 } from "~/shared/courses"
+import { KHATWA_FAQS, buildKhatwaSeo } from "~/shared/seo"
 
 const STORAGE_KEY = "khatwa-tracks-v1"
 const i18n = useI18n()
@@ -39,28 +38,20 @@ function toggleComplete(id: string) {
   saveStoredStringIds(STORAGE_KEY, completedIds.value)
 }
 
-useSeoMeta({
+const seo = buildKhatwaSeo({
+  routeKey: "home",
+  isAr: i18n.locale.value === "ar",
   title: isAr.value ? "أكاديمية خطوة | تعلّم هندسة الويب السريعة" : "Khatwa Academy | Interactive Web Engineering LMS",
   description: isAr.value
     ? "منصة تعليمية تفاعلية ثنائية اللغة مبنية بإطار Resux مع مسارات ودروس متدرجة واختبار من 8 أسئلة."
     : "Bilingual Arabic/English micro-learning LMS built on Resux featuring track filters, interactive code lessons, persistent progress, and an 8-question exam.",
-  ogUrl: `${SITE_URL}${i18n.localePath("/")}`
+  keywords: "Khatwa Academy, bilingual web engineering LMS, Resux learning tracks, Arabic RTL course, Core Web Vitals course",
+  path: i18n.localePath("/"),
+  ogImageAlt: isAr.value ? "أكاديمية خطوة — منصة تعليمية تفاعلية" : "Khatwa Academy — Interactive Web Engineering LMS"
 })
 
-useHead({
-  script: [
-    {
-      type: "application/ld+json",
-      innerHTML: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        name: "Khatwa Academy",
-        url: SITE_URL,
-        sameAs: [REPO_URL]
-      })
-    }
-  ]
-})
+useSeoMeta(seo.seoMeta)
+useHead(seo.head)
 </script>
 
 <template>
@@ -132,5 +123,18 @@ useHead({
     </section>
 
     <QuizRunner />
+
+    <section class="section" aria-labelledby="khatwa-faq-heading">
+      <div class="faq-header">
+        <h2 id="khatwa-faq-heading">{{ isAr ? "أسئلة شائعة عن المنهج والتعلّم" : "Curriculum & Assessment Q&A" }}</h2>
+        <p class="muted">{{ isAr ? "إجابات مباشرة حول المسارات والدروس البرمجية وتصدير الملاحظات." : "Direct answers about learning tracks, study notes export, and bilingual testing." }}</p>
+      </div>
+      <div class="card-grid">
+        <article v-for="faq in KHATWA_FAQS" :key="faq.id" class="card">
+          <h3>{{ isAr ? faq.qAr : faq.qEn }}</h3>
+          <p class="muted">{{ isAr ? faq.aAr : faq.aEn }}</p>
+        </article>
+      </div>
+    </section>
   </main>
 </template>

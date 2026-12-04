@@ -14,12 +14,6 @@ export default defineResuxConfig({
       ],
       link: [
         { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
-        { rel: "preconnect", href: "https://fonts.googleapis.com" },
-        { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "anonymous" },
-        {
-          rel: "stylesheet",
-          href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-        },
         { rel: "stylesheet", href: "/styles.css" }
       ],
       script: [
